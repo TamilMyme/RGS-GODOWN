@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plastic Products Godown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">⛽</span>
+      <div>
+        <p class="brand-label"> RGS Plastic Products</p>
+        <h1>RGS Godown Stock Manager</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="downloadCsvBtn" class="ghost-btn">Download CSV</button>
+      <button id="downloadPdfBtn" class="primary-btn">Download PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="section-head">
+        <h2>Dashboard</h2>
+        <p class="muted">Live snapshot of inventory health</p>
+      </div>
+      <div class="card-grid" id="dashboardCards">
+        <!-- Cards injected by JS -->
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Stock Flow</h2>
+        <p class="muted">Log incoming loads and outgoing dispatches</p>
+      </div>
+      <div class="form-grid">
+        <form id="incomingForm" class="card form-card">
+          <h3>Add Stock (Incoming)</h3>
+          <label>
+            Product
+            <select id="incomingProduct" required></select>
+          </label>
+          <label>
+            Quantity (units)
+            <input type="number" id="incomingQty" min="1" required>
+          </label>
+          <label>
+            Price per unit (₹)
+            <input type="number" id="incomingPrice" min="0" step="0.01" required>
+          </label>
+          <button type="submit" class="primary-btn">Save Incoming</button>
+        </form>
+
+        <form id="outgoingForm" class="card form-card">
+          <h3>Remove Stock (Outgoing)</h3>
+          <label>
+            Product
+            <select id="outgoingProduct" required></select>
+          </label>
+          <label>
+            Quantity (units)
+            <input type="number" id="outgoingQty" min="1" required>
+          </label>
+          <label>
+            Price per unit (₹)
+            <input type="number" id="outgoingPrice" min="0" step="0.01" required>
+          </label>
+          <p class="calculated muted" id="outgoingTotalHint">Total value: ₹0.00</p>
+          <button type="submit" class="primary-btn danger">Save Outgoing</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Products & Pricing</h2>
+        <p class="muted">Edit product rates or add new SKUs anytime</p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price (₹)</th>
+              <th>Incoming</th>
+              <th>Outgoing</th>
+              <th>Pending</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody">
+            <!-- Rows injected -->
+          </tbody>
+        </table>
+      </div>
+      <form id="productForm" class="card form-card slim">
+        <h3>Add / Update Product</h3>
+        <label>
+          Product name
+          <input type="text" id="productName" required>
+        </label>
+        <label>
+          Price per unit (₹)
+          <input type="number" id="productPrice" min="0" step="0.01" required>
+        </label>
+        <button type="submit" class="primary-btn">Save Product</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Today’s Outgoing Summary</h2>
+        <p class="muted">Track dispatches made today</p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Unit Price (₹)</th>
+              <th>Total Value (₹)</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="todayTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total Value</td>
+              <td colspan="2" id="todayTotalCell">₹0.00</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>History & Downloads</h2>
+        <p class="muted">Day-wise ledger of movements</p>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Product</th>
+              <th>Type</th>
+              <th>Qty</th>
+              <th>Unit Price (₹)</th>
+              <th>Total (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>COPYRIGHT © MYMETECHIES. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
